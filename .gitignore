@@ -1,0 +1,9 @@
+.env
+__pycache__/
+*.pyc
+.Python
+.venv/
+venv/
+
+knowledge_base/data/faiss_index/*
+!knowledge_base/data/faiss_index/.gitkeep

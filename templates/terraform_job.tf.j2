@@ -1,0 +1,17 @@
+{# Context: module_ident, job, pipeline_job_id, target_location, source_schema_id, target_schema_id, write_mode, variable_name, job_for_description #}
+module "{{ module_ident }}" {
+  source = "./modules/datagenie_databricks_job" # TODO: align module source with your repo
+
+  databricks_job_name = "{{ job }}"
+  pipeline_job_id     = "{{ pipeline_job_id }}"
+  target_location     = "{{ target_location }}"
+  source_schema_id    = "{{ source_schema_id }}"
+  target_schema_id    = "{{ target_schema_id }}"
+  write_mode            = "{{ write_mode }}"
+}
+###DATAGENIE_TF_VAR###
+variable "{{ variable_name }}" {
+  type        = string
+  description = "Databricks job id for {{ job_for_description }} (set after apply / sync)"
+  default     = ""
+}

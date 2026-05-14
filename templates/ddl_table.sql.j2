@@ -1,0 +1,11 @@
+{# Context: header, fq, columns (list of {name, spark_sql, not_null}), fmt, part_clause, loc_clause, managed_note #}
+{{ header -}}
+CREATE TABLE IF NOT EXISTS {{ fq }} (
+{% for col in columns %}
+  `{{ col.name }}` {{ col.spark_sql }}{{ col.not_null }}{% if not loop.last %},{% endif %}
+
+{% endfor %}
+) USING {{ fmt }}{{ part_clause }}{{ loc_clause }};
+{% if managed_note %}
+{{ managed_note -}}
+{% endif %}
